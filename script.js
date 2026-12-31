@@ -1,6 +1,6 @@
 // ВПИШИ СЮДА ДВА БОНУСНЫХ КОДА СЕРТИФИКАТОВ WB:
 const BONUS_CODES = [
-  'GNJ4-MX7Q-XHEP-BUKZ',
+  '3GSB-ECBM-EM9D-GVYM',
   'GNJ4-MX7Q-XHEP-BUKZ'
 ];
 
