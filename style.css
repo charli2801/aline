@@ -76,34 +76,37 @@ body {
 .p2 { top: 8%; right: 7%; transform: rotate(9deg); }
 .p3 { bottom: 8%; left: 8%; transform: rotate(7deg); }
 .p4 { bottom: 7%; right: 6%; transform: rotate(-8deg); }
-.p5 { top: 45%; left: 3%; transform: rotate(-14deg); }
 
 /* Основная карточка по центру */
 .card {
   position: relative;
   z-index: 10;
-  background: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(10px);
-  padding: 35px 30px;
+  padding: 32px 26px;
   border-radius: 24px;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
-  border: 2px solid rgba(255, 215, 0, 0.4);
+  border: 2px solid rgba(255, 215, 0, 0.45);
   width: 100%;
-  max-width: 420px;
+  max-width: 430px;
   text-align: center;
   animation: fadeIn 0.5s ease;
 }
 
+.wide-card {
+  max-width: 480px;
+}
+
 h1 {
   color: #1b3b48;
-  font-size: 24px;
+  font-size: 23px;
   margin-bottom: 8px;
 }
 
 .subtitle {
   color: #456878;
   font-size: 14px;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
 .input-group {
@@ -140,7 +143,7 @@ h1 {
   color: #fff;
   border: none;
   border-radius: 12px;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 600;
   cursor: pointer;
   margin-top: 8px;
@@ -150,6 +153,11 @@ h1 {
 .btn:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 20px rgba(211, 47, 47, 0.35);
+}
+
+.bonus-start-btn {
+  background: linear-gradient(135deg, #ff8f00, #ef6c00);
+  margin-top: 14px;
 }
 
 .error {
@@ -166,7 +174,7 @@ h1 {
   display: none !important;
 }
 
-/* Коробка с подарком */
+/* Коробка с первым подарком */
 .gift-box {
   cursor: pointer;
   padding: 25px;
@@ -198,33 +206,33 @@ h1 {
 
 .certificate-box h2 {
   color: #481173;
-  font-size: 20px;
-  margin-bottom: 15px;
+  font-size: 19px;
+  margin-bottom: 14px;
 }
 
 .cert-card {
   background: linear-gradient(135deg, #cb11ab, #481173);
   color: #fff;
-  padding: 20px;
+  padding: 16px;
   border-radius: 16px;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 
 .wb-img {
   width: 100%;
   border-radius: 10px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .promo-code {
   background: rgba(255, 255, 255, 0.18);
-  padding: 12px;
+  padding: 10px;
   border-radius: 10px;
   font-family: monospace;
-  font-size: 18px;
+  font-size: 17px;
   font-weight: bold;
   letter-spacing: 1px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .copy-btn {
@@ -232,22 +240,134 @@ h1 {
   color: #481173;
   font-size: 14px;
   padding: 10px;
-}
-
-.copy-btn:hover {
-  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+  margin-top: 0;
 }
 
 .wish {
-  font-size: 15px;
+  font-size: 14px;
   color: #1b3b48;
-  font-weight: 500;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+/* Сетка 3x3 для мини-игры */
+.gifts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.mini-gift {
+  background: linear-gradient(145deg, #f5f7fa, #e4e8f0);
+  border: 2px solid #cfd8dc;
+  border-radius: 16px;
+  height: 98px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 8px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.3s;
+  user-select: none;
+}
+
+.mini-gift:hover:not(.opened) {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+  border-color: #ff8f00;
+}
+
+.mini-gift .icon {
+  font-size: 36px;
+  line-height: 1.1;
+}
+
+.mini-gift .label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #37474f;
+  margin-top: 4px;
+  line-height: 1.2;
+}
+
+/* Открытая пустая коробка */
+.mini-gift.opened.empty {
+  background: #eceff1;
+  border-color: #b0bec5;
+  cursor: default;
+  animation: popIn 0.3s ease;
+}
+
+/* Открытая призовая коробка */
+.mini-gift.opened.win {
+  background: linear-gradient(135deg, #cb11ab, #481173);
+  border-color: #ffd54f;
+  cursor: default;
+  animation: popIn 0.4s ease;
+}
+
+.mini-gift.opened.win .label {
+  color: #fff;
+}
+
+/* Карточки найденных бонусных кодов */
+.found-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.found-cert {
+  background: linear-gradient(135deg, #cb11ab, #481173);
+  color: #fff;
+  padding: 12px 14px;
+  border-radius: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  animation: fadeIn 0.4s ease;
+}
+
+.found-cert-info {
+  text-align: left;
+}
+
+.found-cert-title {
+  font-size: 11px;
+  opacity: 0.85;
+}
+
+.found-cert-code {
+  font-family: monospace;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.mini-copy-btn {
+  background: #fff;
+  color: #481173;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
 }
 
 /* Анимации */
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.8); }
+  60% { transform: scale(1.08); }
+  100% { transform: scale(1); }
 }
 
 @keyframes bounce {
@@ -264,13 +384,13 @@ h1 {
 /* Адаптация под телефон */
 @media (max-width: 768px) {
   .polaroid {
-    width: 105px;
+    width: 100px;
     padding: 6px 6px 18px 6px;
   }
   .polaroid img {
-    height: 105px;
+    height: 100px;
   }
-  .p5 {
-    display: none;
+  .mini-gift {
+    height: 86px;
   }
 }

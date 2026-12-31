@@ -20,13 +20,12 @@
     <div class="snowflake">❅</div>
   </div>
 
-  <!-- Фотки вокруг экрана (стиль полароид) -->
+  <!-- Фотки вокруг экрана (4 шт.) -->
   <div class="photos-container">
     <div class="polaroid p1"><img src="img/f1.jpg" alt="Алина 1"></div>
     <div class="polaroid p2"><img src="img/f2.jpg" alt="Алина 2"></div>
     <div class="polaroid p3"><img src="img/f3.jpg" alt="Алина 3"></div>
     <div class="polaroid p4"><img src="img/f4.jpg" alt="Алина 4"></div>
-  
   </div>
 
   <!-- Экран 1: Регистрация -->
@@ -56,27 +55,41 @@
     </form>
   </main>
 
-  <!-- Экран 2: Подарок -->
+  <!-- Экран 2: Первый подарок -->
   <section class="card hidden" id="gift-screen">
     <h1>С Новым 2027 Годом, Алина! 🥂✨</h1>
     <p class="subtitle">Личность подтверждена на 100%. Нажми на коробку, чтобы открыть!</p>
 
-    <!-- Интерактивная коробка -->
     <div class="gift-box" id="gift-box" title="Нажми на меня!">
       <div class="gift-lid">🎁</div>
       <p class="tap-hint">Жми на подарок!</p>
     </div>
 
-    <!-- Содержимое подарка (появляется после клика) -->
     <div class="certificate-box hidden" id="certificate-box">
-      <h2>Твой сертификат на Wildberries 💜</h2>
+      <h2>Твой первый сертификат на Wildberries 💜</h2>
       <div class="cert-card">
         <img src="img/wb.jpg" alt="Сертификат WB" class="wb-img" onerror="this.style.display='none'">
         <div class="promo-code" id="promo-code">4S9V-JYGR-RBTH-KTLP</div>
-        <button type="button" class="btn copy-btn" id="copy-btn">Скопировать код</button>
+        <button type="button" class="btn copy-btn" data-code-id="promo-code">Скопировать код</button>
       </div>
-      <p class="wish">Пусть в новом году исполняются все желания — начинай прямо с корзины на ВБ! 🎄✨</p>
+      <p class="wish">Но это ещё не всё! Внутри спрятаны ещё два сертификата 👀</p>
+      <button type="button" class="btn bonus-start-btn" id="start-game-btn">Открыть бонусную игру (9 коробок) 🎲</button>
     </div>
+  </section>
+
+  <!-- Экран 3: Мини-игра из 9 подарков -->
+  <section class="card wide-card hidden" id="game-screen">
+    <h1>Найди ещё 2 сертификата! 🎁</h1>
+    <p class="subtitle" id="game-status">Открывай коробки: осталось найти <strong>2 из 2</strong></p>
+
+    <div class="gifts-grid" id="gifts-grid"></div>
+
+    <!-- Список найденных бонусных сертификатов -->
+    <div class="found-list" id="found-list"></div>
+
+    <p class="wish hidden" id="final-win-msg">
+      Ура! Ты собрала все 3 подарка! Счастливого Нового 2027 года, Алина! 🥂🎄✨
+    </p>
   </section>
 
   <script src="script.js"></script>
