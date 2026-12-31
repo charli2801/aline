@@ -1,4 +1,5 @@
 // ВПИШИ СЮДА ДВА БОНУСНЫХ КОДА СЕРТИФИКАТОВ WB:
+// ВПИШИ СЮДА ДВА БОНУСНЫХ КОДА СЕРТИФИКАТОВ WB:
 const BONUS_CODES = [
   '3GSB-ECBM-EM9D-GVYM',
   'GNJ4-MX7Q-XHEP-BUKZ'
@@ -23,7 +24,6 @@ const gameScreen = document.getElementById('game-screen');
 
 const giftBox = document.getElementById('gift-box');
 const certificateBox = document.getElementById('certificate-box');
-const startGameBtn = document.getElementById('start-game-btn');
 
 const giftsGrid = document.getElementById('gifts-grid');
 const gameStatus = document.getElementById('game-status');
@@ -31,53 +31,61 @@ const foundList = document.getElementById('found-list');
 const finalWinMsg = document.getElementById('final-win-msg');
 
 // 1. Проверка личности
-form.addEventListener('submit', function (e) {
-  e.preventDefault();
+if (form) {
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
 
-  const name = document.getElementById('name').value.trim().toLowerCase();
-  const surname = document.getElementById('surname').value.trim().toLowerCase();
-  const age = document.getElementById('age').value.trim();
+    const name = document.getElementById('name')?.value.trim().toLowerCase() || '';
+    const surname = document.getElementById('surname')?.value.trim().toLowerCase() || '';
+    const age = document.getElementById('age')?.value.trim() || '';
 
-  if (name === 'алина' && surname === 'идрисова' && age === '18') {
-    errorMsg.classList.add('hidden');
-    loginScreen.classList.add('hidden');
-    giftScreen.classList.remove('hidden');
-  } else {
-    errorMsg.classList.remove('hidden');
-    errorMsg.style.animation = 'none';
-    errorMsg.offsetHeight;
-    errorMsg.style.animation = null;
+    if (name === 'алина' && surname === 'идрисова' && age === '18') {
+      errorMsg?.classList.add('hidden');
+      loginScreen?.classList.add('hidden');
+      giftScreen?.classList.remove('hidden');
+    } else if (errorMsg) {
+      errorMsg.classList.remove('hidden');
+      errorMsg.style.animation = 'none';
+      errorMsg.offsetHeight;
+      errorMsg.style.animation = null;
+    }
+  });
+}
+
+// 2. Открытие первого подарка
+if (giftBox && certificateBox) {
+  giftBox.addEventListener('click', function () {
+    giftBox.classList.add('hidden');
+    certificateBox.classList.remove('hidden');
+  });
+}
+
+// 3. Клики по кнопкам (копирование первого кода и запуск бонусной игры)
+document.addEventListener('click', function (e) {
+  const copyBtn = e.target.closest('.copy-btn');
+  if (copyBtn) {
+    const code = document.getElementById('promo-code')?.textContent.trim() || '';
+    if (code) copyText(code, copyBtn);
+    return;
+  }
+
+  const startBtn = e.target.closest('#start-game-btn');
+  if (startBtn) {
+    giftScreen?.classList.add('hidden');
+    gameScreen?.classList.remove('hidden');
+    initBonusGame();
   }
 });
 
-// 2. Открытие первого подарка
-giftBox.addEventListener('click', function () {
-  giftBox.classList.add('hidden');
-  certificateBox.classList.remove('hidden');
-});
-
-// Копирование первого сертификата
-document.querySelector('.copy-btn').addEventListener('click', function () {
-  const code = document.getElementById('promo-code').textContent.trim();
-  copyText(code, this);
-});
-
-// 3. Запуск мини-игры с 9 коробками
-startGameBtn.addEventListener('click', function () {
-  giftScreen.classList.add('hidden');
-  gameScreen.classList.remove('hidden');
-  initBonusGame();
-});
-
 function initBonusGame() {
-  // Формируем 9 призов: 2 сертификата + 7 пожеланий
+  if (!giftsGrid) return;
+
   const items = [
     { type: 'win', code: BONUS_CODES[0] },
     { type: 'win', code: BONUS_CODES[1] },
     ...EMPTY_MESSAGES.map(msg => ({ type: 'empty', ...msg }))
   ];
 
-  // Перемешиваем массив (алгоритм Фишера — Йетса)
   for (let i = items.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [items[i], items[j]] = [items[j], items[i]];
@@ -85,6 +93,12 @@ function initBonusGame() {
 
   let foundCount = 0;
   giftsGrid.innerHTML = '';
+  if (foundList) foundList.innerHTML = '';
+  finalWinMsg?.classList.add('hidden');
+
+  if (gameStatus) {
+    gameStatus.innerHTML = 'Открывай коробки: осталось найти <strong>2 из 2</strong>';
+  }
 
   items.forEach((item, index) => {
     const box = document.createElement('div');
@@ -108,11 +122,13 @@ function initBonusGame() {
         addFoundCertificate(item.code, foundCount);
 
         const left = 2 - foundCount;
-        if (left > 0) {
-          gameStatus.innerHTML = `Круто! Один есть! Осталось найти: <strong>${left} из 2</strong>`;
-        } else {
-          gameStatus.innerHTML = `Все <strong>2 из 2</strong> сертификатов найдены! 🎉`;
-          finalWinMsg.classList.remove('hidden');
+        if (gameStatus) {
+          if (left > 0) {
+            gameStatus.innerHTML = `Круто! Один есть! Осталось найти: <strong>${left} из 2</strong>`;
+          } else {
+            gameStatus.innerHTML = 'Все <strong>2 из 2</strong> сертификатов найдены! 🎉';
+            finalWinMsg?.classList.remove('hidden');
+          }
         }
       } else {
         box.classList.add('empty');
@@ -128,6 +144,8 @@ function initBonusGame() {
 }
 
 function addFoundCertificate(code, number) {
+  if (!foundList) return;
+
   const card = document.createElement('div');
   card.className = 'found-cert';
   card.innerHTML = `
